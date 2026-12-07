@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Jost", system-ui, sans-serif;
+  background: #2c0613;
+  color: #fbf3e7;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
+  /* prevents double-tap zoom when tapping the runaway "No" button quickly */
+  touch-action: manipulation;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Layered romantic backdrop */
+.bg-romance {
+  background:
+    radial-gradient(1200px 700px at 15% 10%, rgba(233, 138, 163, 0.28), transparent 60%),
+    radial-gradient(900px 600px at 85% 90%, rgba(201, 139, 107, 0.25), transparent 60%),
+    radial-gradient(700px 500px at 50% 50%, rgba(155, 42, 70, 0.35), transparent 70%),
+    linear-gradient(160deg, #3a0a1b 0%, #2c0613 45%, #1e040d 100%);
+}
+
+/* Fine film grain for a premium, non-flat feel */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+.text-rosegold-gradient {
+  background: linear-gradient(100deg, #f1c3a8 0%, #fde8ec 35%, #e3a585 65%, #f9d0d9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% center; }
+}
+
+.glass {
+  background: linear-gradient(140deg, rgba(255, 246, 247, 0.12), rgba(255, 246, 247, 0.04));
+  border: 1px solid rgba(253, 232, 236, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.paper {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.7), transparent 40%),
+    linear-gradient(180deg, #fffcf7 0%, #fbf3e7 100%);
+}
+
+.btn-primary {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-body text-base font-medium tracking-wide text-cream-50 transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-rosegold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-wine-900;
+  background: linear-gradient(135deg, #c0395c 0%, #9b2a46 45%, #7f1d37 100%);
+  box-shadow:
+    0 10px 30px -8px rgba(192, 57, 92, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #f1c3a8, transparent 40%, #e3a585);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
